@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lampang Trip 2026 — Cool Season</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #F7F3EE;
+      --brown: #6B4C35;
+      --gold: #C9922A;
+      --dark: #1E1A17;
+      --muted: #8A7968;
+      --light-brown: #D4B896;
+      --white: #FFFFFF;
+      --accent: #A0522D;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    /* ─── HERO ─────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1598935898639-81586f7d2129?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.45;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(30,26,23,0.3) 0%, rgba(30,26,23,0.7) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--light-brown);
+      border: 1px solid var(--light-brown);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hero-meta-item .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-brown);
+    }
+
+    .hero-meta-item .value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── INTRO STRIP ───────────────────────────── */
+    .intro-strip {
+      background: var(--brown);
+      color: var(--white);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .intro-strip p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .intro-strip strong {
+      color: var(--light-brown);
+      font-weight: 600;
+    }
+
+    /* ─── SECTION WRAPPER ───────────────────────── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── STATS ─────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1.75rem 1.5rem;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .stat-card .icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .stat-card .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.25rem;
+    }
+    .stat-card .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── TIMELINE ──────────────────────────────── */
+    .timeline { position: relative; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 2.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--light-brown), transparent);
+    }
+
+    .day-block {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .day-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 0.25rem;
+    }
+
+    .day-circle {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(107,76,53,0.35);
+    }
+
+    .day-circle .day-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .day-circle .day-word {
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .day-content {
+      background: var(--white);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    .day-hero-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .day-body { padding: 1.75rem 2rem 2rem; }
+
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .day-subtitle {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .time-slots { display: flex; flex-direction: column; gap: 1rem; }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .slot-time {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-top: 0.1rem;
+      white-space: nowrap;
+    }
+
+    .slot-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .slot-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .slot-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 1rem;
+      margin-top: 0.4rem;
+      margin-right: 0.3rem;
+    }
+
+    .tag-food     { background: #FFF0E0; color: #C9762A; }
+    .tag-nature   { background: #E8F5E9; color: #2E7D32; }
+    .tag-coffee   { background: #F3EDE6; color: #6B4C35; }
+    .tag-culture  { background: #EDE7F6; color: #512DA8; }
+    .tag-activity { background: #E3F2FD; color: #1565C0; }
+    .tag-shopping { background: #FCE4EC; color: #C62828; }
+
+    .divider {
+      height: 1px;
+      background: var(--cream);
+      margin: 0.5rem 0;
+    }
+
+    /* ─── PHOTO GRID ────────────────────────────── */
+    .photo-section {
+      background: var(--dark);
+      padding: 5rem 2rem;
+    }
+
+    .photo-section .section-title { color: var(--white); text-align: center; margin-bottom: 2rem; }
+    .photo-section .section-label { text-align: center; }
+
+    .photo-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 1rem;
+    }
+
+    .photo-item {
+      overflow: hidden;
+      border-radius: 0.75rem;
+      position: relative;
+    }
+
+    .photo-item:first-child { grid-row: span 2; }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-item:hover img { transform: scale(1.04); }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 1rem 1rem 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── COST ──────────────────────────────────── */
+    .cost-section {
+      background: var(--brown);
+      padding: 5rem 2rem;
+    }
+
+    .cost-section .section-title { color: var(--white); }
+    .cost-section .section-label { color: var(--light-brown); }
+
+    .cost-wrapper { max-width: 1100px; margin: 0 auto; }
+
+    .cost-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .cost-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .cost-name { font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+    .cost-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--light-brown);
+      white-space: nowrap;
+    }
+
+    .cost-note {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ─── TIPS ──────────────────────────────────── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background: var(--white);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .tip-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .tip-title { font-weight: 600; font-size: 0.95rem; color: var(--brown); margin-bottom: 0.5rem; }
+    .tip-text { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 3rem 2rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ─── MAPS LINK ─────────────────────────────── */
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      margin-top: 0.5rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .maps-link:hover { color: var(--brown); }
+    .maps-link svg { flex-shrink: 0; }
+
+    /* ─── RESPONSIVE ────────────────────────────── */
+    @media (max-width: 700px) {
+      .timeline::before { left: 1.75rem; }
+      .day-block { grid-template-columns: 3.5rem 1fr; gap: 1rem; }
+      .day-circle { width: 3rem; height: 3rem; }
+      .day-circle .day-num { font-size: 1rem; }
+      .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .photo-item:first-child { grid-row: span 1; }
+      .slot { grid-template-columns: 4.5rem 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Cool Season · Nov – Feb</div>
+    <h1>Lampang<br/><span>Trip 2026</span></h1>
+    <p class="hero-sub">The city of horse carriages, ancient temples &amp; world-class coffee</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Duration</span>
+        <span class="value">4 Days</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Group</span>
+        <span class="value">4 People</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">From</span>
+        <span class="value">Chiang Mai</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Budget</span>
+        <span class="value">Mid-Range</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="intro-strip">
+  <p>
+    Lampang is northern Thailand's best-kept secret — a city of <strong>Lanna heritage</strong>, horse-drawn carriages,
+    and a coffee scene that rivals Chiang Mai. This 4-day itinerary is built for <strong>4 friends</strong> arriving
+    by plane to Chiang Mai, driven around by a local, and interested in real experiences over tourist checklists.
+    Expect hot springs, mountain trails, ceramic art, elephant encounters, and very good coffee.
+  </p>
+</div>
+
+<!-- STATS -->
+<div class="section">
+  <p class="section-label">The Trip at a Glance</p>
+  <h2 class="section-title">What to Expect</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="icon">🌿</div>
+      <div class="stat-value">Nov – Feb</div>
+      <div class="stat-label">Best Season · Cool &amp; Dry</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">🚗</div>
+      <div class="stat-value">~1.5 hrs</div>
+      <div class="stat-label">Drive from Chiang Mai</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">♨️</div>
+      <div class="stat-value">40 °C</div>
+      <div class="stat-label">Onsen Water · Chae Son</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">☕</div>
+      <div class="stat-value">4+ Cafés</div>
+      <div class="stat-label">Specialty Coffee Stops</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">🐘</div>
+      <div class="stat-value">1 Center</div>
+      <div class="stat-label">Ethical Elephant Encounter</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">🛍️</div>
+      <div class="stat-value">Fri – Sun</div>
+      <div class="stat-label">Kad Kong Ta Walking Street</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section" style="padding-top:1rem;">
+  <p class="section-label">Day by Day</p>
+  <h2 class="section-title">Your Itinerary</h2>
+
+  <div class="timeline">
+
+    <!-- DAY 1 -->
+    <div class="day-block">
+      <div class="day-marker">
+        <div class="day-circle">
+          <span class="day-num">1</span>
+          <span class="day-word">Day</span>
+        </div>
+      </div>
+      <div class="day-content">
+        <img class="day-hero-img"
+          src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=900&q=80"
+          alt="Lampang old town"/>
+        <div class="day-body">
+          <div class="day-title">Arrival &amp; Old Town</div>
+          <div class="day-subtitle">Chiang Mai → Lampang · City Orientation</div>
+          <div class="time-slots">
+            <div class="slot">
+              <span class="slot-time">Morning</span>
+              <div class="slot-content">
+                <div class="slot-title">Land at Chiang Mai · Drive to Lampang</div>
+                <div class="slot-desc">~1.5 hrs on the highway. Drop bags, freshen up. Your local friend knows every shortcut.</div>
+                <span class="slot-tag tag-activity">Travel</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Afternoon</span>
+              <div class="slot-content">
+                <div class="slot-title">Kad Kong Ta Old Town — Explore on Foot</div>
+                <div class="slot-desc">Walk the riverside stretch of Chinese-Lanna wooden shophouses. Even mid-week the architecture and atmosphere are worth a slow stroll. Take photos, browse small shops, feel the city's pace.</div>
+                <span class="slot-tag tag-culture">Culture</span>
+                <br/><a class="maps-link" href="https://goo.gl/maps/3BbCh13yz2HJp9Kq7" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>View on Google Maps</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Evening</span>
+              <div class="slot-content">
+                <div class="slot-title">Kad Kong Ta Walking Street <em>or</em> Mae Hae</div>
+                <div class="slot-desc">
+                  <strong>If Fri / Sat / Sun:</strong> Hit the Walking Street (16:30–22:00). Northern Thai street food, live music, handmade crafts — the weekend pulse of Lampang.<br/>
+                  <strong>Weekday:</strong> Dinner at <strong>Mae Hae (ร้านแม่แห)</strong> — 50+ years of Lanna cooking. Their gaeng hunglay is the real deal.
+                </div>
+                <span class="slot-tag tag-food">Food</span>
+                <span class="slot-tag tag-shopping">Market</span>
+                <br/><a class="maps-link" href="https://goo.gl/maps/3BbCh13yz2HJp9Kq7" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kad Kong Ta — Google Maps</a>
+                &nbsp;
+                <a class="maps-link" href="https://maps.google.com/?q=Mae+Hae+Restaurant+Lampang+1017+Upparaj+Alley" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mae Hae — Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-block">
+      <div class="day-marker">
+        <div class="day-circle">
+          <span class="day-num">2</span>
+          <span class="day-word">Day</span>
+        </div>
+      </div>
+      <div class="day-content">
+        <img class="day-hero-img"
+          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80"
+          alt="Mountain and hot springs nature"/>
+        <div class="day-body">
+          <div class="day-title">Chae Son National Park</div>
+          <div class="day-subtitle">Full Day · Hot Springs · Hiking · Onsen</div>
+          <div class="time-slots">
+            <div class="slot">
+              <span class="slot-time">Morning</span>
+              <div class="slot-content">
+                <div class="slot-title">Drive to Chae Son (~75 km north)</div>
+                <div class="slot-desc">Park opens 8:00 AM. Cool-season mornings here are spectacular — crisp air, forest mist, trails at their most comfortable. Entry: 40 THB/person.</div>
+                <span class="slot-tag tag-nature">Nature</span>
+                <br/><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=18.836646,99.470691" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Chae Son National Park — Google Maps</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Mid-Morning</span>
+              <div class="slot-content">
+                <div class="slot-title">Hiking Trails Inside the Park</div>
+                <div class="slot-desc">Forest trails to the waterfall. No technical gear needed — comfortable shoes will do. Cool season is peak time; flora is lush and the air is cool enough to actually enjoy the climb.</div>
+                <span class="slot-tag tag-activity">Hike</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Midday</span>
+              <div class="slot-content">
+                <div class="slot-title">Hot Springs &amp; Private Onsen Huts</div>
+                <div class="slot-desc">The 73°C natural spring feeds private soaking huts at a perfect 40°C. Just 50 THB per hut. Boil an egg in the main pool while you wait. This is the highlight of the entire trip for most people — don't rush it.</div>
+                <span class="slot-tag tag-activity">Onsen</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Afternoon</span>
+              <div class="slot-content">
+                <div class="slot-title">Drive Back · Roadside Coffee Stop</div>
+                <div class="slot-desc">Your two coffee lovers will want to stop somewhere along the return route. Let your local friend recommend a hidden gem — they always know one.</div>
+                <span class="slot-tag tag-coffee">Coffee</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Evening</span>
+              <div class="slot-content">
+                <div class="slot-title">Dinner — Khao Soi Islam</div>
+                <div class="slot-desc">Considered the best khao soi in Lampang. Hand-pulled egg noodles, rich coconut curry broth. Order two bowls if you're that kind of person.</div>
+                <span class="slot-tag tag-food">Food</span>
+                <br/><a class="maps-link" href="https://maps.google.com/?q=Khao+Soi+Islam+Lampang" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Khao Soi Islam — Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-block">
+      <div class="day-marker">
+        <div class="day-circle">
+          <span class="day-num">3</span>
+          <span class="day-word">Day</span>
+        </div>
+      </div>
+      <div class="day-content">
+        <img class="day-hero-img"
+          src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=900&q=80"
+          alt="Coffee and ceramics"/>
+        <div class="day-body">
+          <div class="day-title">Culture, Elephants &amp; Coffee</div>
+          <div class="day-subtitle">Ceramics · Elephant Center · Coffee Crawl</div>
+          <div class="time-slots">
+            <div class="slot">
+              <span class="slot-time">9:00 AM</span>
+              <div class="slot-content">
+                <div class="slot-title">Dhanabadee Ceramic Museum</div>
+                <div class="slot-desc">Open 9AM–5PM, closed Mondays. 100 THB/person. This is where Lampang's iconic blue-and-white "chicken bowl" ceramics come from. Guided tours run every hour in English. Watch craftspeople throw, glaze, and fire — genuinely captivating even if you're not an art person.</div>
+                <span class="slot-tag tag-culture">Culture</span>
+                <br/><a class="maps-link" href="https://www.google.com/maps/place/Dhanabadee+Ceramic+Museum/@18.280316,99.5105457,17z" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Dhanabadee Museum — Google Maps</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">11:00 AM</span>
+              <div class="slot-content">
+                <div class="slot-title">Thai Elephant Conservation Center</div>
+                <div class="slot-desc">~20 min from city. Open 8:30AM–3:30PM. Show: 200 THB/person. Watch traditional logging demonstrations, mahout training, and elephant painting. The most ethical elephant experience in northern Thailand. Feeding and bathing also available.</div>
+                <span class="slot-tag tag-activity">Elephant</span>
+                <span class="slot-tag tag-culture">Conservation</span>
+                <br/><a class="maps-link" href="https://maps.google.com/?q=Thai+Elephant+Conservation+Center+Lampang+Hang+Chat" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Elephant Conservation Center — Google Maps</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Afternoon</span>
+              <div class="slot-content">
+                <div class="slot-title">Coffee Crawl — Two Stops</div>
+                <div class="slot-desc">
+                  <strong>MAHAMITr Microroaster</strong> — riverside, industrial aesthetic, single-origin Thai beans roasted in-house.<br/><br/>
+                  <strong>DRIP.d Cafe</strong> — vintage vibes, great music, outdoor grandstand seating. Hosted the 2025 Lampang Slowbar &amp; Roastery event. Transforms into a bar after dark.
+                </div>
+                <span class="slot-tag tag-coffee">Coffee</span>
+                <br/><a class="maps-link" href="https://maps.google.com/?q=MAHAMITr+Microroaster+Lampang+Wang+River" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>MAHAMITr — Google Maps</a>
+                &nbsp;
+                <a class="maps-link" href="https://maps.google.com/?q=DRIP.d+Cafe+Lampang" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>DRIP.d — Google Maps</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Evening</span>
+              <div class="slot-content">
+                <div class="slot-title">Riverside Dinner — Wang River</div>
+                <div class="slot-desc">Riverside Restaurant Lampang for northern Thai food with sunset views over the Wang River. Or let your local friend pick — they'll know somewhere better.</div>
+                <span class="slot-tag tag-food">Food</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-block">
+      <div class="day-marker">
+        <div class="day-circle">
+          <span class="day-num">4</span>
+          <span class="day-word">Day</span>
+        </div>
+      </div>
+      <div class="day-content">
+        <img class="day-hero-img"
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80"
+          alt="Last coffee and farewell"/>
+        <div class="day-body">
+          <div class="day-title">Slow Morning &amp; Departure</div>
+          <div class="day-subtitle">Final Coffee · Old Town · Drive to CNX</div>
+          <div class="time-slots">
+            <div class="slot">
+              <span class="slot-time">Morning</span>
+              <div class="slot-content">
+                <div class="slot-title">Breakfast at Mixirista Lampang</div>
+                <div class="slot-desc">The most aesthetic café in Lampang — a renovated 19th-century warehouse with European-style brick facade and soaring ceilings. Wide coffee menu, exceptional pastries. A worthy final chapter.</div>
+                <span class="slot-tag tag-coffee">Coffee</span>
+                <br/><a class="maps-link" href="https://maps.google.com/?q=Mixirista+Lampang" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Mixirista — Google Maps</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Mid-Morning</span>
+              <div class="slot-content">
+                <div class="slot-title">Last Walk — Kad Kong Ta Old Town</div>
+                <div class="slot-desc">Pick up souvenirs, ceramics, or local snacks you missed. Horse carriage rides are available in this area if the group wants a quick 10-minute tourist moment.</div>
+                <span class="slot-tag tag-shopping">Shopping</span>
+                <span class="slot-tag tag-culture">Old Town</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="slot">
+              <span class="slot-time">Late Morning</span>
+              <div class="slot-content">
+                <div class="slot-title">Drive Back to Chiang Mai Airport</div>
+                <div class="slot-desc">~1.5 hrs. Leave by 10:00–10:30 AM for a comfortable midday or afternoon flight. Give your friend a very big thank-you.</div>
+                <span class="slot-tag tag-activity">Travel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PHOTO GRID -->
+<div class="photo-section">
+  <p class="section-label">Highlights</p>
+  <h2 class="section-title">Places You'll See</h2>
+  <div class="photo-grid">
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=600&q=80" alt="Chae Son Hot Springs"/>
+      <div class="photo-caption">Chae Son National Park — Hot Springs &amp; Onsen</div>
+    </div>
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=600&q=80" alt="Lampang Old Town"/>
+      <div class="photo-caption">Kad Kong Ta — Old Town Walking Street</div>
+    </div>
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Specialty Coffee"/>
+      <div class="photo-caption">MAHAMITr &amp; DRIP.d — Specialty Coffee</div>
+    </div>
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=80" alt="Thai Elephants"/>
+      <div class="photo-caption">Thai Elephant Conservation Center</div>
+    </div>
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80" alt="Ceramics workshop"/>
+      <div class="photo-caption">Dhanabadee — Chicken Bowl Ceramics</div>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div class="cost-section">
+  <div class="cost-wrapper">
+    <p class="section-label">Budget Breakdown</p>
+    <h2 class="section-title">Estimated Cost per Person</h2>
+    <div class="cost-grid">
+    <div class="cost-grid">
+      <div class="cost-item">
+        <span class="cost-name">Chae Son Park Entry</span>
+        <span class="cost-price">40 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Onsen Private Hut</span>
+        <span class="cost-price">50 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Dhanabadee Museum</span>
+        <span class="cost-price">100 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Elephant Center Show</span>
+        <span class="cost-price">200 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Meals (per day)</span>
+        <span class="cost-price">300 – 500 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Coffee per Stop</span>
+        <span class="cost-price">80 – 150 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Walking Street (food)</span>
+        <span class="cost-price">200 – 400 THB</span>
+      </div>
+      <div class="cost-item">
+        <span class="cost-name">Transport</span>
+        <span class="cost-price">✓ Covered</span>
+      </div>
+    </div>
+    <p class="cost-note">
+      * Transport is covered by your local friend's car — the largest variable cost is eliminated.<br/>
+      * Hotel (if not staying at friend's): ~600–1,200 THB/night for a comfortable mid-range option.<br/>
+      * Total estimated spend for 4 days excluding flights: roughly 4,000–6,500 THB per person.
+    </p>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="section">
+  <p class="section-label">Before You Go</p>
+  <h2 class="section-title">Quick Tips</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">📅</div>
+      <div class="tip-title">Plan Around the Weekend Market</div>
+      <div class="tip-text">Kad Kong Ta Walking Street runs Friday, Saturday &amp; Sunday evenings (16:30–22:00). Try to make at least one evening fall on a weekend night — it's the social core of Lampang.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">👟</div>
+      <div class="tip-title">Pack for Chae Son</div>
+      <div class="tip-text">Comfortable walking shoes, a change of clothes for the onsen huts, and a small towel. The park can be muddy in early morning. No technical hiking gear needed.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏛️</div>
+      <div class="tip-title">Dhanabadee: Avoid Mondays</div>
+      <div class="tip-text">The ceramic museum is closed on Mondays. English guided tours run hourly from 9AM. Book the first tour of the day to beat any groups before heading to the elephant center.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">☕</div>
+      <div class="tip-title">Your Coffee Friends Will Thank You</div>
+      <div class="tip-text">Lampang hosts its own annual Coffee Fest with latte art competitions and roastery showcases. If your trip overlaps with an event, your two aficionados will call this the best trip ever taken.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <div class="tip-title">Cool Season Weather</div>
+      <div class="tip-text">Expect 15–28°C during November–February. Mornings and evenings can be genuinely cold, especially December–January. Pack a light jacket — you'll want it at Chae Son at dawn.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🐘</div>
+      <div class="tip-title">Elephant Center: Skip the Ride</div>
+      <div class="tip-text">The Thai Elephant Conservation Center is the most ethical option in the north. Riding is available but optional — the show, feeding, and bathing experiences are equally memorable and more responsible.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Crafted with care for the Lampang crew &nbsp;·&nbsp; <span>Cool Season 2026</span></p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;opacity:0.5;">Itinerary planned with G'raha Tia · Crystal Exarch &amp; Tour Guide</p>
+</footer>
+
+</body>
+</html>
